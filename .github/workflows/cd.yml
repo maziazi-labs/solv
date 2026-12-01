@@ -19,7 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/maziazi/solv-agent-fico
+  # The owner follows the repository: a GITHUB_TOKEN cannot push to another owner's namespace.
+  IMAGE: ghcr.io/${{ github.repository_owner }}/solv-agent-fico
 
 jobs:
   image:
