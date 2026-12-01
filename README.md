@@ -308,7 +308,7 @@ enter this repository.
 
 One tagged release deploys one artefact (docs/WORKFLOW.md §4.3): push a `v*`
 tag, approve the `production` environment in the Actions run, and the `cd`
-workflow builds the image, pushes it to `ghcr.io/maziazi/solv-agent-fico`, and
+workflow builds the image, pushes it to `ghcr.io/maziazi-labs/solv-agent-fico`, and
 deploys to the host named by the repository variable `DEPLOY_TARGET`: `render`
 (deploy hook) or `railway` (`railway up`, see `docs/DEPLOY-RAILWAY.md`). It
 then verifies `/healthz` answers before declaring success. Deploys trigger on
