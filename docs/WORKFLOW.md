@@ -188,12 +188,18 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check PR title and commit subjects
+        # The title is attacker-controlled text. Passing it through the environment keeps it data;
+        # interpolating ${{ }} straight into the script would let a title run shell commands.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ -n "${{ github.event.pull_request.title }}" ]; then
-            bash tools/check_commit_msg.sh "${{ github.event.pull_request.title }}"
+          if [ -n "$PR_TITLE" ]; then
+            bash tools/check_commit_msg.sh "$PR_TITLE"
           fi
-          base="${{ github.event.pull_request.base.sha }}"
-          head="${{ github.event.pull_request.head.sha }}"
+          base="$BASE_SHA"
+          head="$HEAD_SHA"
           if [ -n "$base" ] && [ -n "$head" ]; then
             git log --format=%s "$base..$head" | while read -r subject; do
               bash tools/check_commit_msg.sh "$subject"
