@@ -64,7 +64,7 @@ platform. CI now builds the image on pull requests so this cannot hide again.
 
 Push a tag (`git tag v0.1.0 && git push origin v0.1.0`), approve the
 `production` environment in the Actions run. The workflow builds and pushes
-the image to `ghcr.io/maziazi/solv-agent-fico`, runs `railway up --ci`
+the image to `ghcr.io/maziazi-labs/solv-agent-fico`, runs `railway up --ci`
 (uploads this checkout; Railway builds the Dockerfile), polls
 `railway deployment list --json` until `SUCCESS` (it fails on `FAILED`,
 `CRASHED` or `REMOVED`), then probes `/healthz` on `RAILWAY_SERVICE_HOST`.
