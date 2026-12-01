@@ -248,9 +248,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # gitleaks-action needs a paid license on organization accounts, so this step runs
+      # the Gitleaks CLI through the shared block in maziazi-labs/ci-templates.
+      - uses: maziazi-labs/ci-templates/.github/actions/secret-scan@v1
 
   forbidden-files:
     name: forbidden files
