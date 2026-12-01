@@ -342,7 +342,7 @@ rather than in your editor; a different surface catches different mistakes.
 Hosts: Render (free web service) or Railway (Free plan), chosen by the
 repository variable `DEPLOY_TARGET` (`render` or `railway`). Both build the
 committed `Dockerfile` themselves; the workflow also builds the image once and
-pushes it to `ghcr.io/maziazi/solv-agent-fico` as a host-neutral artefact.
+pushes it to `ghcr.io/maziazi-labs/solv-agent-fico` as a host-neutral artefact.
 Railway setup and its unverified points: `docs/DEPLOY-RAILWAY.md`. fly.io was
 dropped on 2026-11-15 (the account was flagged high-risk at creation).
 
@@ -359,7 +359,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/maziazi/solv-agent-fico
+  # The owner follows the repository: a GITHUB_TOKEN cannot push to another owner's namespace.
+  IMAGE: ghcr.io/${{ github.repository_owner }}/solv-agent-fico
 
 jobs:
   image:
