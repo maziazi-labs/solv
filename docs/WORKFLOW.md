@@ -249,8 +249,10 @@ jobs:
         with:
           fetch-depth: 0
       # gitleaks-action needs a paid license on organization accounts, so this step runs
-      # the Gitleaks CLI through the shared block in maziazi-labs/ci-templates.
-      - uses: maziazi-labs/ci-templates/.github/actions/secret-scan@v1
+      # the Gitleaks CLI through the shared block in maziazi-labs/ci-templates. Pinned to a
+      # commit (v1.4.0) so a template release cannot change this required check by surprise;
+      # bump the SHA deliberately.
+      - uses: maziazi-labs/ci-templates/.github/actions/secret-scan@009f01c4db502c6bc2cfe341107b4094f06df181 # v1.4.0
 
   forbidden-files:
     name: forbidden files
